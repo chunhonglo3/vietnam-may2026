@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vietnam — May 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #c0392b;
+      --gold:   #d4a843;
+      --cream:  #fdf8f0;
+      --sand:   #f5ede0;
+      --dark:   #1a1410;
+      --mid:    #5a4a3a;
+      --light:  #9a8878;
+      --border: #e8ddd0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--red);
+      padding: 64px 40px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '★ ★ ★ ★ ★';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.18);
+      font-size: 11px;
+      letter-spacing: 6px;
+    }
+    .hero-flag {
+      font-size: 52px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .hero-sub {
+      margin-top: 10px;
+      color: rgba(255,255,255,0.75);
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-meta span {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── OVERVIEW TABLE ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 48px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .overview-table th {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .overview-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .overview-table tr:last-child td { border-bottom: none; }
+    .overview-table tr:hover td { background: var(--sand); }
+    .date-cell { font-weight: 600; color: var(--mid); white-space: nowrap; }
+    .day-cell { color: var(--light); font-size: 13px; }
+    .location-cell { font-weight: 500; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-hcmc { background: #fef3e2; color: #b45309; }
+    .badge-nha  { background: #e8f4f0; color: #0f766e; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* ── DAY CARDS ── */
+    .day-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .day-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .day-number .month { font-size: 9px; font-weight: 600; letter-spacing: 1px; opacity: 0.85; }
+    .day-number .date  { font-size: 18px; font-weight: 700; line-height: 1; }
+    .day-header-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .day-header-text p { font-size: 13px; color: var(--light); margin-top: 2px; }
+
+    .day-body { padding: 20px 24px; }
+
+    .event {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .event:last-child { margin-bottom: 0; }
+    .event-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .icon-food    { background: #fef3e2; }
+    .icon-culture { background: #eff6ff; }
+    .icon-walk    { background: #f0fdf4; }
+    .icon-drink   { background: #fdf4ff; }
+    .icon-hotel   { background: #fff7ed; }
+    .icon-flight  { background: #f0f9ff; }
+
+    .event-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .event-content p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+    .event-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 4px;
+    }
+    .highlight {
+      background: var(--sand);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--mid);
+    }
+
+    /* ── LOGISTICS ── */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .logistics-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .logistics-card .card-icon { font-size: 22px; margin-bottom: 8px; }
+    .logistics-card h4 { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .logistics-card p  { font-size: 13px; color: var(--mid); }
+
+    /* ── TODO ── */
+    .todo-section { margin-top: 48px; }
+    .todo-group { margin-bottom: 28px; }
+    .todo-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .todo-group.urgent .todo-group-title { color: var(--red); border-color: #fca5a5; }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .todo-item:last-child { border-bottom: none; }
+    .checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .todo-group.urgent .checkbox { border-color: #fca5a5; }
+    .todo-text { font-size: 14px; color: var(--dark); }
+    .todo-text small { display: block; font-size: 12px; color: var(--light); margin-top: 2px; }
+
+    /* Interactive todos */
+    .todo-item.interactive { cursor: pointer; transition: opacity 0.2s; }
+    .todo-item.interactive:hover { background: var(--sand); border-radius: 6px; }
+    .todo-item.interactive .checkbox {
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+      font-size: 11px; font-weight: 700; color: transparent;
+    }
+    .todo-item.interactive.done { opacity: 0.5; }
+    .todo-item.interactive.done .checkbox {
+      background: #d1fae5; border-color: #6ee7b7; color: #059669;
+    }
+    .todo-item.interactive.done .todo-text { text-decoration: line-through; color: var(--light); }
+    .todo-group.urgent .todo-item.interactive .checkbox { border-color: #fca5a5; }
+    .todo-group.urgent .todo-item.interactive.done .checkbox { background: #d1fae5; border-color: #6ee7b7; }
+
+    /* ── NHA TRANG TBC ── */
+    .tbc-box {
+      background: var(--sand);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      color: var(--light);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .tbc-box span { font-size: 28px; display: block; margin-bottom: 8px; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: var(--light);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .logistics-grid { grid-template-columns: 1fr; }
+      .hero-meta { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-flag">🇻🇳</span>
+  <h1>Vietnam</h1>
+  <p class="hero-sub">MAY 13 – 17, 2026</p>
+  <div class="hero-meta">
+    <span>✈ Fern (SG) + Rosie (HK)</span>
+    <span>🏨 Park Hyatt Saigon</span>
+    <span>💒 JonLoo &amp; Charlotte's Wedding</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="section-label">Trip at a Glance</div>
+  <div class="section-title">Itinerary Overview</div>
+  <table class="overview-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Day</th>
+        <th>Location</th>
+        <th>Focus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="date-cell">May 13</td>
+        <td class="day-cell">Wed</td>
+        <td class="location-cell"><span class="badge badge-hcmc">Ho Chi Minh City</span></td>
+        <td>Arrive evening, check in</td>
+      </tr>
+      <tr>
+        <td class="date-cell">May 14</td>
+        <td class="day-cell">Thu</td>
+        <td class="location-cell"><span class="badge badge-hcmc">Ho Chi Minh City</span></td>
+        <td>Full day — food &amp; culture</td>
+      </tr>
+      <tr>
+        <td class="date-cell">May 15</td>
+        <td class="day-cell">Fri</td>
+        <td class="location-cell"><span class="badge badge-hcmc">HCMC</span> → <span class="badge badge-nha">Nha Trang</span></td>
+        <td>Morning free, noon flight</td>
+      </tr>
+      <tr>
+        <td class="date-cell">May 16</td>
+        <td class="day-cell">Sat</td>
+        <td class="location-cell"><span class="badge badge-nha">Nha Trang</span></td>
+        <td>JonLoo &amp; Charlotte's Wedding</td>
+      </tr>
+      <tr>
+        <td class="date-cell">May 17</td>
+        <td class="day-cell">Sun</td>
+        <td class="location-cell"><span class="badge badge-nha">Nha Trang</span></td>
+        <td>Depart — Fern → SG (SQ185 19:40), Rosie → HK (CX764 18:20)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- LOGISTICS -->
+  <div class="section-label">Getting Around</div>
+  <div class="logistics-grid">
+    <div class="logistics-card">
+      <div class="card-icon">🚗</div>
+      <h4>Transport in HCMC</h4>
+      <p>Grab app — set location to Vietnam before arrival. Reliable and cheap.</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">✈️</div>
+      <h4>Airport</h4>
+      <p>Tan Son Nhat (TSN) — ~40 min by Grab to Park Hyatt.</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">🏨</div>
+      <h4>HCMC Hotel</h4>
+      <p>Park Hyatt Saigon, Lam Son Square, District 1. Central — walkable to most D1 sights.</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">🤝</div>
+      <h4>Arrivals — May 13</h4>
+      <p>Fern: SQ8534 lands 17:15 · Rosie: CX769 lands 17:20. Meet at arrivals, Grab together.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- DAY CARDS -->
+  <div class="section-label">Day by Day</div>
+  <div class="section-title">Ho Chi Minh City</div>
+
+  <!-- WED MAY 13 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">
+        <span class="month">MAY</span>
+        <span class="date">13</span>
+      </div>
+      <div class="day-header-text">
+        <h3>Wednesday — Evening Arrival</h3>
+        <p>Low-effort, high-quality. Both will be tired from travel.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon icon-flight">✈️</div>
+        <div class="event-content">
+          <span class="event-tag">Arrivals</span>
+          <h4>Land &amp; Check In</h4>
+          <p>Fern: SQ8534 SIN→SGN, lands 17:15 &nbsp;·&nbsp; Rosie: CX769 HKG→SGN, lands 17:20</p>
+          <div class="highlight">✨ Both land within 5 min of each other — meet at arrivals, Grab together to Park Hyatt (~40 min).</div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-food">🍜</div>
+        <div class="event-content">
+          <span class="event-tag">Dinner</span>
+          <h4>Nhà Hàng Ngon</h4>
+          <p>Vietnamese classics in a villa. ~10 min walk from hotel. Book ahead.</p>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/6923d4d1000000001e005bc5?xsec_token=ABywWdPCx69awKO7sYGb0FXI3fSLa23pI99Fi_7kLPX1U=&xsec_source=pc_search&source=web_explore_feed" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/68a18d63000000001d0136f3?xsec_token=ABEoODfCpoUPNkFgqMoncKdBIOgz5abH9Eat7KkX9QDVE=&xsec_source=pc_search&source=web_explore_feed" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #2</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/6717af020000000016023e83?xsec_token=ABEdRksOHDSr5b6-HZOv20fhvGACo9lB0zdfvA7G41xvA=&xsec_source=pc_search&source=web_explore_feed" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #3</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU MAY 14 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">
+        <span class="month">MAY</span>
+        <span class="date">14</span>
+      </div>
+      <div class="day-header-text">
+        <h3>Thursday — Full Day</h3>
+        <p>Food &amp; culture. The main HCMC day.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon icon-food">🍲</div>
+        <div class="event-content">
+          <span class="event-tag">Breakfast</span>
+          <h4>Phở Hòa Pasteur</h4>
+          <p>260C Pasteur St, District 3. Short Grab ride from hotel. Institution-level broth.</p>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/68ae8e2a000000001d0109c6?xsec_token=ABnWxiUcWe6aWD04HeOzb6L977-D0KTNkcnZxrFeQGSps=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/68961038000000002302c148?xsec_token=ABxdkfMiSIIT1Uz2RrTMoQeR5WY_qgqa0KxjFMGLnqsrk=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #2</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/68e5fa8d0000000003012c89?xsec_token=ABlVAtRXn568-BMcLbfp6oVvdpQeOHW3aDvxywHhmxXeE=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #3</a>
+          </p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-culture">🏛️</div>
+        <div class="event-content">
+          <span class="event-tag">Mid-Morning</span>
+          <h4>Tân Định Catholic Church → War Remnants Museum</h4>
+          <p>Tân Định (the pink church) is in D3, a short walk from Phở Hòa Pasteur — quick stop for photos before heading to the War Remnants Museum. Allow 1.5–2 hrs at the museum.</p>
+          <div class="highlight">💡 Buy tickets online in advance to skip queues.</div>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/697b67dd000000002b00e0f9?xsec_token=ABIOhIioW0DiHEBF8sn4clK90QHE_rtegYj77hydD3mMI=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+          </p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-food">🥢</div>
+        <div class="event-content">
+          <span class="event-tag">Lunch</span>
+          <h4>Man Moi</h4>
+          <p>Check booking requirements in advance.</p>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/670926f5000000001902de76?xsec_token=ABXbUZtGNXXh0z3PfNiTc3q9w-Xs6T-3Bajg0Dq0f6nHc=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/68d5429a000000001003df28?xsec_token=ABnvWxyQGk2Ydct5jH0Uyjt9vCXMp2ZxlmbLb738hE510=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #2</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.xiaohongshu.com/explore/68be8bb8000000001d019185?xsec_token=ABgQntmgJgembxE9_xFRghrxbQbpfhNAdVUKLN7Bja1Sw=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #3</a>
+          </p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-walk">🚶</div>
+        <div class="event-content">
+          <span class="event-tag">Afternoon</span>
+          <h4>District 1 on Foot</h4>
+          <p>Notre-Dame Cathedral → Central Post Office (next door, beautiful colonial interior) → Book Street (Nguyễn Văn Bình, right beside the cathedral) → Ben Thanh Market area.</p>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/697b67dd000000002b00e0f9?xsec_token=ABIOhIioW0DiHEBF8sn4clK90QHE_rtegYj77hydD3mMI=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+          </p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-food">🌟</div>
+        <div class="event-content">
+          <span class="event-tag">Dinner</span>
+          <h4>Anan Saigon</h4>
+          <p>Michelin-recommended. Modern Vietnamese by Chef Peter Cuong Franklin. Dishes like pho foie gras, banh mi croque monsieur.</p>
+          <div class="highlight">⚠️ Book well in advance — fills up fast.</div>
+          <p style="margin-top:6px;font-size:12px;">
+            📖 <a href="https://www.xiaohongshu.com/explore/6637666e000000001e026854?xsec_token=ABlf_PfHv73ivS7xqaNCn24apHaloyB-hhqUFWjLRMMdg=&xsec_source=pc_search&source=web_search_result_notes" target="_blank" style="color:var(--red);text-decoration:none;">小红书 #1</a>
+          </p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-drink">🍸</div>
+        <div class="event-content">
+          <span class="event-tag">After Dinner</span>
+          <h4>Rooftop Bar</h4>
+          <p>Chill Skybar or similar. City panorama, easy to find in D1.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI MAY 15 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number">
+        <span class="month">MAY</span>
+        <span class="date">15</span>
+      </div>
+      <div class="day-header-text">
+        <h3>Friday — Morning + Fly to Nha Trang</h3>
+        <p>Noon departure. Keep the morning light.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon icon-food">🥖</div>
+        <div class="event-content">
+          <span class="event-tag">Breakfast</span>
+          <h4>Bánh Mì Huỳnh Hoa — via Grab Food</h4>
+          <p>HCMC's most famous bánh mì, delivered to the hotel. Skips the notorious queue entirely.</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-hotel">🧳</div>
+        <div class="event-content">
+          <span class="event-tag">Morning</span>
+          <h4>Check Out &amp; Head to Airport</h4>
+          <p>Check-out ~9:30am. Grab to Tan Son Nhat by 10:00am. Allow 45–60 min for traffic.</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-flight">✈️</div>
+        <div class="event-content">
+          <span class="event-tag">Noon</span>
+          <h4>SGN → NHA</h4>
+          <p>~1 hr flight. VietJet, Vietnam Airlines, or Bamboo Airways. Book both on the same flight.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NHA TRANG -->
+  <hr class="divider" />
+  <div class="section-label">Cam Ranh</div>
+  <div class="section-title">The Wedding</div>
+
+  <div class="logistics-grid" style="margin-bottom:28px;">
+    <div class="logistics-card">
+      <div class="card-icon">🏨</div>
+      <h4>The Anam, Cam Ranh</h4>
+      <p>Check-in: May 15, 3pm<br/>Check-out: May 17, 12pm<br/>Provided by JonLoo &amp; Charlotte</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">🚕</div>
+      <h4>CXR Airport → Hotel</h4>
+      <p>Grab from Cam Ranh Airport. ~30 min. 150,000–250,000 VND (~HKD 45–75).</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">⏰</div>
+      <h4>Arrival Deadline</h4>
+      <p>Must arrive CXR <strong>before 3pm May 15</strong>.<br/>VN7346 lands 13:15 ✅ Good buffer.</p>
+    </div>
+    <div class="logistics-card">
+      <div class="card-icon">🛫</div>
+      <h4>Departure May 17</h4>
+      <p>VN1343 departs 10:45. Leave hotel ~9am — check out before noon checkout.</p>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="day-card" style="margin-bottom:28px;">
+    <div class="day-header">
+      <div class="day-number"><span class="month">MAY</span><span class="date">15</span></div>
+      <div class="day-header-text">
+        <h3>Friday — Arrive Cam Ranh</h3>
+        <p>Land 13:15 · Check in 3pm · Welcome drinks</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon icon-flight">✈️</div>
+        <div class="event-content">
+          <span class="event-tag">13:15</span>
+          <h4>Land at CXR — Grab to The Anam</h4>
+          <p>~30 min ride, 150,000–250,000 VND</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-hotel">🏨</div>
+        <div class="event-content">
+          <span class="event-tag">15:00</span>
+          <h4>Check In — The Anam, Cam Ranh</h4>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-drink">🍾</div>
+        <div class="event-content">
+          <span class="event-tag">Late Afternoon / Evening</span>
+          <h4>Welcome Drinks</h4>
+          <p>Venue: The Anam. Exact time TBC once hosts gather arrival times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" style="margin-bottom:28px;">
+    <div class="day-header">
+      <div class="day-number"><span class="month">MAY</span><span class="date">16</span></div>
+      <div class="day-header-text">
+        <h3>Saturday — JonLoo &amp; Charlotte's Wedding</h3>
+        <p>Ceremony &amp; reception · 4pm – 10:30pm</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon icon-culture">💍</div>
+        <div class="event-content">
+          <span class="event-tag">16:00</span>
+          <h4>Wedding Ceremony</h4>
+          <p>Outdoor. The Anam, Cam Ranh.</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon icon-food">🥂</div>
+        <div class="event-content">
+          <span class="event-tag">Evening – 22:30</span>
+          <h4>Dinner Reception</h4>
+          <p>Indoor with AC. The Anam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRESS CODE -->
+  <div class="day-card" style="margin-bottom:28px;">
+    <div class="day-header">
+      <div class="day-number" style="background:var(--gold);">
+        <span style="font-size:22px;">👔</span>
+      </div>
+      <div class="day-header-text">
+        <h3>Dress Code — Formal Cocktail</h3>
+        <p>Wedding ceremony &amp; reception, May 16</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="event">
+        <div class="event-icon" style="background:#fdf4ff;">👗</div>
+        <div class="event-content">
+          <span class="event-tag">Rosie</span>
+          <h4>Midi or long dress — silk, chiffon, or satin</h4>
+          <p>Colours: light beige · light yellow · light green · light blue (solid or floral)<br/>Shoes: heels or dressy flats<br/><em>Note: bridesmaids in light yellow satin</em></p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-icon" style="background:#eff6ff;">🕴️</div>
+        <div class="event-content">
+          <span class="event-tag">Fern</span>
+          <h4>Suit or blazer with dress pants</h4>
+          <p>Colours: beige · navy · black<br/>Shirt: white or light blue<br/>Shoes: Oxfords or loafers. Tie/bowtie optional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODO -->
+  <hr class="divider" />
+  <div class="todo-section">
+    <div class="section-label">Action Items</div>
+    <div class="section-title">To-Do List</div>
+
+    <div class="todo-group urgent">
+      <div class="todo-group-title">🔴 Urgent — Books Up Fast</div>
+      <div class="todo-item interactive" data-id="book-anan">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Book Anan Saigon <small>Thu May 14 dinner</small></div>
+      </div>
+      <div class="todo-item interactive" data-id="book-park-hyatt">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Book Park Hyatt Saigon <small>May 13–15, 2 nights</small></div>
+      </div>
+    </div>
+
+    <div class="todo-group">
+      <div class="todo-group-title">✈️ Flights</div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Rosie: HKG → SGN <small>May 13 · CX769 · 15:35–17:20 · Booked ✅</small></div>
+      </div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Rosie: SGN → HKG <small>May 17 · CX764 · 18:20–22:05 · Booked ✅</small></div>
+      </div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Fern: SIN → SGN <small>May 13 · SQ8534 · 16:00–17:15 · Booked ✅ · Ref: D2UOPZ</small></div>
+      </div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Fern: SGN → SIN <small>May 17 · SQ185 · 19:40–22:40 · Booked ✅ · Ref: D2UOPZ</small></div>
+      </div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Both: SGN → NHA <small>May 15 · VN7346 · 12:10–13:15 · Booked ✅</small></div>
+      </div>
+      <div class="todo-item done" style="opacity:0.5">
+        <div class="checkbox" style="background:#d1fae5;border-color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#059669;">✓</div>
+        <div class="todo-text">Both: NHA → SGN <small>May 17 · VN1343 · 10:45–11:50 · Booked ✅</small></div>
+      </div>
+    </div>
+
+    <div class="todo-group">
+      <div class="todo-group-title">🍽️ Restaurants &amp; Tickets</div>
+      <div class="todo-item interactive" data-id="book-nha-hang-ngon">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Book Nhà Hàng Ngon <small>Wed May 13 dinner</small></div>
+      </div>
+      <div class="todo-item interactive" data-id="check-man-moi">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Check Man Moi booking requirements <small>Thu May 14 lunch</small></div>
+      </div>
+      <div class="todo-item interactive" data-id="museum-tickets">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Buy War Remnants Museum tickets online <small>Skip the queue</small></div>
+      </div>
+    </div>
+
+    <div class="todo-group urgent">
+      <div class="todo-group-title">🔴 Visa Required — Both · Do by April 1</div>
+      <div class="todo-item interactive" data-id="visa-fern">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Fern: Apply for Vietnam e-visa (HK passport) <small>evisa.gov.vn · Processing ~3 working days · Apply by Apr 1</small></div>
+      </div>
+      <div class="todo-item interactive" data-id="visa-rosie">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Rosie: Apply for Vietnam e-visa (HK passport) <small>evisa.gov.vn · Processing ~3 working days · Apply by Apr 1</small></div>
+      </div>
+    </div>
+
+    <div class="todo-group">
+      <div class="todo-group-title">👗 Outfits</div>
+      <div class="todo-item interactive" data-id="outfit-rosie">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Rosie: Wedding outfit <small>Midi/long dress · light beige / yellow / green / blue · silk, chiffon, or satin</small></div>
+      </div>
+      <div class="todo-item interactive" data-id="outfit-fern">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Fern: Suit <small>Beige / navy / black · white or light blue shirt · Oxfords or loafers</small></div>
+      </div>
+    </div>
+
+    <div class="todo-group">
+      <div class="todo-group-title">📋 Before Departure</div>
+      <div class="todo-item interactive" data-id="grab-app">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Download Grab app &amp; set to Vietnam</div>
+      </div>
+      <div class="todo-item interactive" data-id="send-travel-details">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Send travel details to JonLoo &amp; Charlotte</div>
+      </div>
+      <div class="todo-item interactive" data-id="fern-visa-sg">
+        <div class="checkbox">✓</div>
+        <div class="todo-text">Fern: confirm SG passport is visa-free for Vietnam</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Vietnam · May 2026 · Fern &amp; Rosie
+</footer>
+
+<script>
+  // ── Shared state via JSONBin ─────────────────────────────────
+  const JSONBIN_KEY    = '$2a$10$fyrY4QQ4DBAWqZ50d/XCc.8gIMnSTXxZ5Fuuv/5AdbGB4En4fLlUG';
+  const JSONBIN_BIN_ID = '69b670ecaa77b81da9e737f9';
+  const BIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
+
+  let state = {};
+
+  async function loadState() {
+    try {
+      const res = await fetch(BIN_URL + '/latest', {
+        headers: { 'X-Master-Key': JSONBIN_KEY }
+      });
+      const data = await res.json();
+      return data.record || {};
+    } catch { return {}; }
+  }
+
+  async function saveState(newState) {
+    try {
+      await fetch(BIN_URL, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': JSONBIN_KEY
+        },
+        body: JSON.stringify(newState)
+      });
+    } catch (e) { console.error('Save failed', e); }
+  }
+
+  function applyState(item, done) {
+    item.classList.toggle('done', done);
+  }
+
+  function renderAll() {
+    document.querySelectorAll('.todo-item.interactive').forEach(item => {
+      applyState(item, !!state[item.dataset.id]);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const title = document.querySelector('.todo-section .section-title');
+    const orig = title.textContent;
+    title.textContent = 'To-Do List · syncing…';
+
+    state = await loadState();
+    renderAll();
+    title.textContent = orig;
+
+    document.querySelectorAll('.todo-item.interactive').forEach(item => {
+      item.addEventListener('click', async () => {
+        state[item.dataset.id] = !state[item.dataset.id];
+        applyState(item, state[item.dataset.id]);
+        await saveState(state);
+      });
+    });
+
+    // Sync on tab focus — picks up changes made on other devices
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState === 'visible') {
+        state = await loadState();
+        renderAll();
+      }
+    });
+  });
+</script>
+</body>
+</html>
